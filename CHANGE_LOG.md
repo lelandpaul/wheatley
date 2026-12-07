@@ -19,6 +19,8 @@
   `server_url.py`, which builds the WebSocket address from `--url`.
 - `server-mode` (the old integrated version) is no longer supported, and exits with a message.
 - Wheatley says "Stand next" (not "Stand") when he stands, as Ringing Room's calls are spelt.
+- Ringing Room's built-in simulator no longer goes by Wheatley's name, so its settings arrive as
+  `s_simulator_setting` and `s_simulator_row_gen` (they were `s_wheatley_setting` and `s_wheatley_row_gen`).
 
 
 # 0.8.0

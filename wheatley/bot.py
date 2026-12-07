@@ -67,7 +67,7 @@ class Bot:
         #   whether or not the stage is too large to fit in the current tower.  Suppose that this
         #   check passes.
         # - Between the check and the body of the `if` statement, a new row generator arrives in the
-        #   `s_wheatley_row_gen` signal.  This has the new stage, and gets assigned to
+        #   `s_simulator_row_gen` signal.  This has the new stage, and gets assigned to
         #   `self.next_row_generator`
         # - The `s_size_change` thread continues executing, and sets `self.next_row_generator` to
         #   `None`, thus overwriting the **new** row generator (which was perfectly fine).

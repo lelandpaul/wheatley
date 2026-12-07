@@ -278,8 +278,8 @@ class RingingRoomTower:
             "s_host_mode": self._on_host_mode,
             "s_call": self._on_call,
             "s_user_left": self._on_user_leave,
-            "s_wheatley_setting": self._on_setting_change,
-            "s_wheatley_row_gen": self._on_row_gen_change,
+            "s_simulator_setting": self._on_setting_change,
+            "s_simulator_row_gen": self._on_row_gen_change,
             "s_error": self._on_error,
         }
         handler = handlers.get(event)

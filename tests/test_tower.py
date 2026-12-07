@@ -221,6 +221,33 @@ class RingingTests(TestCase):
         tower._on_message(message("s_call", call="Bob"))  # pylint: disable=protected-access
         self.assertEqual(heard, ["look to"])
 
+    def test_the_simulators_settings_reach_their_callbacks_one_key_at_a_time(self) -> None:
+        tower = make_tower()
+        heard: List[Any] = []
+        tower.invoke_on_setting_change.append(lambda key, value: heard.append((key, value)))
+        tower._on_message(  # pylint: disable=protected-access
+            message("s_simulator_setting", peal_speed=180, use_up_down_in=True)
+        )
+        self.assertEqual(heard, [("peal_speed", 180), ("use_up_down_in", True)])
+
+    def test_the_simulators_row_generator_reaches_its_callbacks_whole(self) -> None:
+        tower = make_tower()
+        heard: List[Any] = []
+        tower.invoke_on_row_gen_change.append(heard.append)
+        tower._on_message(  # pylint: disable=protected-access
+            message("s_simulator_row_gen", type="method", title="Plain Bob Minor", stage=6)
+        )
+        self.assertEqual(heard, [{"type": "method", "title": "Plain Bob Minor", "stage": 6}])
+
+    def test_the_simulators_old_event_names_are_ignored(self) -> None:
+        tower = make_tower()
+        heard: List[Any] = []
+        tower.invoke_on_setting_change.append(lambda key, value: heard.append((key, value)))
+        tower.invoke_on_row_gen_change.append(heard.append)
+        tower._on_message(message("s_wheatley_setting", peal_speed=180))  # pylint: disable=protected-access
+        tower._on_message(message("s_wheatley_row_gen", type="method"))  # pylint: disable=protected-access
+        self.assertEqual(heard, [])
+
 
 class ServerMessageTests(TestCase):
     def test_being_kicked_ends_the_session_with_a_reason(self) -> None:
